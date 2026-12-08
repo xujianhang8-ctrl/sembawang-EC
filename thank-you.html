@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you | Sembawang Road EC Buyer's Guide</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script src="assets/tracking.js"></script>
+</head>
+<body class="ty">
+<main class="ty-main">
+  <div class="ty-card">
+    <p class="eyebrow gold">Registration received</p>
+    <h1>Thank you</h1>
+    <p class="lead" id="ty-lead">I'll send you the Sembawang Road EC buyer's kit shortly, and the price list and floor plans the day they are released.</p>
+    <p class="ty-wa" hidden>One last step: tap below to send your details to me on WhatsApp so I can reply with the kit.</p>
+    <div class="hero-ctas">
+      <a href="#" class="btn btn-gold js-wa" data-msg="Hi Andy, I just registered for Sembawang Road EC.">Chat on WhatsApp</a>
+      <a href="index.html" class="btn btn-ghost">Back to the guide</a>
+    </div>
+    <h2 class="ty-h2">While you wait</h2>
+    <ol class="ty-list">
+      <li>Apply for your <strong>HDB Flat Eligibility (HFE) letter</strong> on the HDB portal. It confirms your EC eligibility and grants.</li>
+      <li>Think about your budget and must-haves: bedrooms, floor, facing, schools.</li>
+      <li>Save my number, <strong>9731 7111</strong>, so my messages reach you.</li>
+    </ol>
+  </div>
+</main>
+<script src="assets/main.js"></script>
+<script>
+(function () {
+  var c = window.SITE_CONFIG || {};
+  var q = new URLSearchParams(location.search);
+  var wa = q.get("wa");
+  if (wa) {
+    document.querySelector(".ty-wa").hidden = false;
+    document.querySelectorAll(".js-wa").forEach(function (a) { a.href = "https://wa.me/" + c.whatsapp + "?text=" + encodeURIComponent(wa); });
+  }
+  // Fire the lead conversion once per session.
+  try {
+    if (!sessionStorage.getItem("lead_tracked")) {
+      var lead = JSON.parse(sessionStorage.getItem("lead") || "null");
+      if (lead) {
+        if (c.googleAdsId) gtag("set", "user_data", { email: lead.email, phone_number: lead.phone });
+        trackConversion("lead", { value: c.leadValueSGD || 0, currency: "SGD" });
+        sessionStorage.setItem("lead_tracked", "1");
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
